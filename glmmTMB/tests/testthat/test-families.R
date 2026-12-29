@@ -604,6 +604,22 @@ test_that("t-distributed response", {
     expect_equal(unname(residuals(m2, type = "pearson")), unname(expected))
 })
 
+test_that("named family parameter starts retain parameter type", {
+    set.seed(101)
+    dd <- data.frame(y = 3 + 5*rt(1000, df = 10))
+    m <- glmmTMB(y ~ 1, family = t_family, data = dd,
+                 start = list(psi = c(df = log(10))),
+                 map = list(psi = factor(NA)))
+    expect_equal(family_params(m), c("Student-t df" = 10))
+
+    dd <- data.frame(y = c(rep(0, 10), rbeta(100, 3, 5), rep(1, 10)))
+    m <- glmmTMB(y ~ 1, family = ordbeta(), data = dd,
+                 start = list(psi = c(lower = -1, upper = 1)),
+                 map = list(psi = factor(c(NA, NA))), se = FALSE)
+    expect_equal(family_params(m),
+                 c("lower cutoff" = plogis(-1), "upper cutoff" = plogis(1)))
+})
+
 test_that("nbinom12 family", {
     set.seed(101)
     n <- 10000

@@ -396,8 +396,10 @@ get_pars <- function(object, unlist=TRUE) {
     if (length(ee$random)>0) x <- x[-ee$random]
     p <- ee$parList(x=x)
     if (!unlist) return(p)
-    p <- unlist(p[names(p)!="b"])  ## drop primary RE
-    names(p) <- gsub("[0-9]+$","",names(p)) ## remove disambiguators
+    p <- p[names(p)!="b"]  ## drop primary RE
+    par_names <- rep(names(p), lengths(p))
+    p <- unlist(p, use.names = FALSE)
+    names(p) <- par_names  ## use component names, not names of starting values
     return(p)
 }
 

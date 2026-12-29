@@ -120,6 +120,8 @@
   } % user-visible changes
   \subsection{BUG FIXES}{
     \itemize{
+      \item \code{family_params()} now works when \code{start$psi}
+      contains named values (GH #1360).
       \item \code{residuals(., type = "dunn-smyth")} now uses the CDF of
       the zero-inflated distribution for models with zero-inflation;
       previously it used the distribution without zero-inflation,
